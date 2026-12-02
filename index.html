@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>呷蝦米 - 雲科美食推薦系統</title>
+    <title>呷蝦米 - 斗六美食推薦系統</title>
 
     <!-- 字體：圓潤療癒的 Zen Maru Gothic 與手繪感 Yusei Magic -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -619,16 +619,16 @@
 
                     <div class="min-w-0 flex-1">
                         <div class="hidden sm:inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#FCE8A6] border-2 border-[#5C4938] text-xs font-bold mb-1">
-                            <span>SHIAMI YUNTECH FOODIE</span>
+                            <span>SHIAMI DOULIU FOODIE</span>
                         </div>
                         <h1 class="font-hand text-2xl sm:text-4xl font-black tracking-wide text-[#5C4938] flex flex-wrap items-center justify-start gap-1.5 sm:gap-2">
                             <span class="whitespace-nowrap">呷蝦米</span>
                             <span class="text-[11px] sm:text-base font-bold bg-[#F7A072] text-white px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full border-2 border-[#5C4938] shadow-[0_2px_0_#5C4938] whitespace-nowrap">
-                                雲科美食手帳
+                                斗六美食手帳
                             </span>
                         </h1>
                         <p class="hidden sm:block text-xs sm:text-sm font-bold text-[#857262] mt-1">
-                            阿蝦與米米陪你探索雲科周邊的每一口幸福美味
+                            阿蝦與米米陪你探索斗六的每一口幸福美味
                         </p>
                     </div>
                 </div>
@@ -723,8 +723,16 @@
                         <circle cx="12" cy="11" r="4" fill="#FFFFFF" stroke="#5C4938" stroke-width="1.6"/>
                         <path d="M9 17H15" stroke="#5C4938" stroke-width="1.8" stroke-linecap="round"/>
                     </svg>
-                    <span>圖鑑與扭蛋商店</span>
+                    <span>蝦米圖鑑</span>
                     <span id="nav-pokedex-badge" class="px-2 py-0.5 text-xs rounded-full bg-[#FAF6F0] border border-[#5C4938]">0/0</span>
+                </button>
+                <button type="button" id="tab-btn-shop" data-action="switch-tab" data-tab="shop" class="notebook-tab">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+                        <path d="M4 10L6 4H18L20 10" fill="#F9C5BD" stroke="#5C4938" stroke-width="2" stroke-linejoin="round"/>
+                        <rect x="5" y="10" width="14" height="10" rx="2" fill="#FFFDF9" stroke="#5C4938" stroke-width="2"/>
+                        <path d="M9.5 14.5H14.5" stroke="#E87A64" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <span>蝦米商店</span>
                 </button>
                 <button type="button" id="tab-btn-map" data-action="switch-tab" data-tab="map" class="notebook-tab">
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
@@ -1232,7 +1240,7 @@
                             <circle cx="25" cy="36" r="2" fill="#5C4938"/><circle cx="43" cy="36" r="2" fill="#5C4938"/>
                             <path d="M32 37.5H36" stroke="#5C4938" stroke-width="1.8" stroke-linecap="round"/>
                         </svg>
-                        <p class="font-bold text-sm">正在把雲科美食清單搬進手帳...</p>
+                        <p class="font-bold text-sm">正在把斗六美食清單搬進手帳...</p>
                     </div>
                 </div>
             </section>
@@ -1250,7 +1258,7 @@
                         </div>
                         <div>
                             <h2 class="text-lg sm:text-xl font-black text-[#5C4938]">我的私房口袋名單（最愛店家）</h2>
-                            <p class="text-xs font-bold text-[#857262]">把喜歡的雲科好店收進口袋，還能在轉盤開啟「只從口袋名單抽籤」喔！</p>
+                            <p class="text-xs font-bold text-[#857262]">把喜歡的斗六好店收進口袋，還能在轉盤開啟「只從口袋名單抽籤」喔！</p>
                         </div>
                     </div>
                     <button type="button" data-action="draw-favorites" class="capsule-btn bg-[#FCE8A6] hover:bg-[#F9DF8B]">
@@ -1299,7 +1307,7 @@
                                 <span>SHIAMI TOWN ARCADE</span>
                             </div>
                             <h2 class="text-xl sm:text-2xl font-black text-[#5C4938]">蝦米小鎮遊樂場（玩遊戲賺蝦米幣）</h2>
-                            <p class="text-xs font-bold text-[#857262]">挑戰雲科美食問答或陪阿蝦米米接美食，賺取滿滿「酥脆蝦米幣」去圖鑑抽角色與買小鎮裝飾吧！</p>
+                            <p class="text-xs font-bold text-[#857262]">挑戰斗六美食問答或陪阿蝦米米接美食，賺取滿滿「酥脆蝦米幣」去圖鑑扭蛋與商店購物吧！</p>
                         </div>
                     </div>
                     <div class="flex flex-wrap items-center justify-center gap-2">
@@ -1421,19 +1429,16 @@
             </section>
         </div>
 
-        <!-- ==================== 分頁 4：圖鑑與扭蛋商店 ==================== -->
+        <!-- ==================== 分頁 4：蝦米圖鑑 (完食印章圖鑑 / 小夥伴圖鑑) ==================== -->
         <div id="tab-panel-pokedex" class="hidden space-y-6">
             <div class="sumikko-card p-3.5 bg-white flex flex-wrap items-center justify-center sm:justify-between gap-2">
                 <div class="flex flex-wrap items-center justify-center gap-2">
                     <button type="button" id="subtab-btn-food" data-action="switch-subtab" data-subtab="food" class="capsule-btn active">
-                        <span>1. 雲科完食印章圖鑑</span>
+                        <span>完食印章圖鑑</span>
                     </button>
                     <button type="button" id="subtab-btn-mascots" data-action="switch-subtab" data-subtab="mascots" class="capsule-btn">
-                        <span>2. 吉祥物小夥伴圖鑑</span>
+                        <span>小夥伴圖鑑</span>
                         <span id="subtab-mascot-count" class="px-1.5 py-0.2 rounded-full bg-[#FAF6F0] border border-[#5C4938] text-[10px]">2/8</span>
-                    </button>
-                    <button type="button" id="subtab-btn-townshop" data-action="switch-subtab" data-subtab="townshop" class="capsule-btn">
-                        <span>3. 小鎮房子＆交通工具商店</span>
                     </button>
                 </div>
                 <div class="text-xs font-black text-[#857262] px-2">
@@ -1459,8 +1464,8 @@
                                 <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#A8D8B9] border-2 border-[#5C4938] text-xs font-black mb-1">
                                     <span id="pokedex-rank-title">稱號：餓肚肚的美食小新手</span>
                                 </div>
-                                <h2 class="text-xl sm:text-2xl font-black text-[#5C4938]">雲科美食完食印章圖鑑</h2>
-                                <p class="text-xs font-bold text-[#857262]">吃過的店家記得蓋上「完食印章」並留下幾隻炸蝦評鑑，收集你的雲科美食回憶！</p>
+                                <h2 class="text-xl sm:text-2xl font-black text-[#5C4938]">斗六美食完食印章圖鑑</h2>
+                                <p class="text-xs font-bold text-[#857262]">吃過的店家記得蓋上「完食印章」並留下幾隻炸蝦評鑑，收集你的斗六美食回憶！</p>
                             </div>
                         </div>
                         <div class="w-full md:w-72 sumikko-card-sm bg-white p-3.5">
@@ -1485,7 +1490,7 @@
                         </div>
                         <div class="flex items-center gap-2 flex-1 max-w-md">
                             <div class="relative flex-1">
-                                <input type="text" id="pokedex-search" placeholder="搜尋雲科店名或料理類型..."
+                                <input type="text" id="pokedex-search" placeholder="搜尋斗六店名或料理類型..."
                                     class="w-full pl-9 pr-4 py-2 rounded-full border-2 border-[#5C4938] bg-white text-xs sm:text-sm font-bold focus:outline-none focus:bg-[#FFFDF9] shadow-[0_2px_0_#DFD5C6]">
                                 <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#857262]" viewBox="0 0 20 20" fill="none">
                                     <circle cx="9" cy="9" r="6" stroke="#5C4938" stroke-width="2"/>
@@ -1534,14 +1539,51 @@
                 <div id="mascots-pokedex-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
             </div>
 
-            <!-- 子分頁 C：小鎮房子＆交通工具商店 -->
-            <div id="subtab-panel-townshop" class="hidden space-y-6">
+        </div>
+
+        <!-- ==================== 分頁 5：蝦米商店 (抽選工具 / 小鎮店屋造型＆交通工具) ==================== -->
+        <div id="tab-panel-shop" class="hidden space-y-6">
+            <div class="sumikko-card p-3.5 bg-white flex flex-wrap items-center justify-center sm:justify-between gap-2">
+                <div class="flex flex-wrap items-center justify-center gap-2">
+                    <button type="button" id="shop-subtab-btn-drawtools" data-action="switch-shop-subtab" data-subtab="drawtools" class="capsule-btn active">
+                        <span>抽選工具</span>
+                    </button>
+                    <button type="button" id="shop-subtab-btn-townshop" data-action="switch-shop-subtab" data-subtab="townshop" class="capsule-btn">
+                        <span>小鎮店屋造型＆交通工具</span>
+                    </button>
+                </div>
+                <div class="text-xs font-black text-[#857262] px-2">
+                    持有蝦米幣：<span id="shop-coin-label" class="text-[#E87A64] text-sm">0</span> 枚
+                </div>
+            </div>
+
+            <!-- 商店子分頁 A：抽選工具 -->
+            <div id="shop-subtab-panel-drawtools" class="space-y-6">
+                <section class="sumikko-card corner-wall-bg p-5 sm:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-[#D9C8EC] border-2 border-[#5C4938] text-xs font-black">SHIAMI DRAW TOOLS</span>
+                            <h2 class="text-xl sm:text-2xl font-black text-[#5C4938] mt-1">趣味抽選工具專賣店</h2>
+                            <p class="text-xs font-bold text-[#857262] mt-0.5">用酥脆蝦米幣解鎖魔法水晶球、命運塔羅牌與烏龜殼卜卦，購買後即可在抽美食頁自由切換！</p>
+                        </div>
+                        <button type="button" data-action="switch-tab" data-tab="wheel" class="capsule-btn bg-[#FCE8A6] text-xs whitespace-nowrap">
+                            <span>前往抽美食試玩 ➔</span>
+                        </button>
+                    </div>
+                </section>
+                <section class="sumikko-card p-5 sm:p-6 bg-white">
+                    <div id="shop-drawtools-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+                </section>
+            </div>
+
+            <!-- 商店子分頁 B：小鎮店屋造型＆交通工具 -->
+            <div id="shop-subtab-panel-townshop" class="hidden space-y-6">
                 <section class="sumikko-card corner-wall-bg p-5 sm:p-6">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
                             <span class="px-2.5 py-0.5 rounded-full bg-[#BBE2F2] border-2 border-[#5C4938] text-xs font-black">SHIAMI TOWN BOUTIQUE</span>
-                            <h2 class="text-xl sm:text-2xl font-black text-[#5C4938] mt-1">蝦米小鎮外觀＆交通工具工坊</h2>
-                            <p class="text-xs font-bold text-[#857262] mt-0.5">用蝦米幣解鎖可愛的甜點屋頂外觀、炸蝦噗噗車與遊樂場設施，自由裝潢你的小鎮！</p>
+                            <h2 class="text-xl sm:text-2xl font-black text-[#5C4938] mt-1">小鎮店屋造型＆交通工具工坊</h2>
+                            <p class="text-xs font-bold text-[#857262] mt-0.5">用蝦米幣解鎖甜點屋頂外觀、炸蝦噗噗車與遊樂場設施，自由裝潢你的蝦米小鎮！</p>
                         </div>
                         <button type="button" data-action="switch-tab" data-tab="map" class="capsule-btn bg-[#FCE8A6] text-xs whitespace-nowrap">
                             <span>前往小鎮地圖欣賞 ➔</span>
@@ -1578,9 +1620,10 @@
                         <p class="hidden sm:block text-xs font-bold text-[#857262] mt-0.5">只顯示你收藏的私房愛店！小夥伴與車車會自由在鎮上漫步，也能隨時拖曳佈置你的專屬蝦米小鎮～</p>
                     </div>
                     <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0 sm:flex-wrap">
-                        <button type="button" id="btn-town-time" data-action="cycle-atmosphere" class="capsule-btn bg-[#FCE8A6] text-xs flex-shrink-0">
+                        <div id="town-time-badge" title="依你目前的裝置時間自動切換：06–16 白天、16–19 夕陽、19–06 黑夜"
+                            class="px-3 py-1.5 rounded-full bg-[#FFF9E6] border-2 border-[#5C4938] text-xs font-black text-[#5C4938] inline-flex items-center gap-1.5 flex-shrink-0 whitespace-nowrap shadow-[0_2px_0_#DFD5C6]">
                             <span id="btn-town-time-text" class="inline-flex items-center gap-1.5">暖陽白天</span>
-                        </button>
+                        </div>
                         <button type="button" id="btn-toggle-cruise" data-action="toggle-cruise" class="capsule-btn bg-[#F9C5BD] text-xs flex-shrink-0">
                             <span id="btn-toggle-cruise-text">小鎮自由漫步中 (點我暫停)</span>
                         </button>
@@ -1617,7 +1660,7 @@
                             <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-full bg-[#FCE8A6] border-2 border-[#5C4938] inline-block"></span>阿蝦定位針：你的出發點</span>
                             <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-full bg-[#A8D8B9] border-2 border-[#5C4938] inline-block"></span>小夥伴、車車與設施：可自由移動與拖曳佈置</span>
                         </div>
-                        <span id="full-map-count-text" class="text-[#857262]">顯示雲科周邊美食地標</span>
+                        <span id="full-map-count-text" class="text-[#857262]">顯示斗六周邊美食地標</span>
                     </div>
                 </div>
             </section>
@@ -1654,21 +1697,22 @@
             </div>
 
             <div class="space-y-4 text-left">
-                <!-- 1. rating (Google 評分) -->
+                <!-- 1. rating (Google 評論幾顆星) -->
                 <div class="sumikko-card-sm bg-white p-3.5">
                     <div class="text-xs sm:text-sm font-black text-[#5C4938] mb-2.5 flex items-center gap-2">
                         <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="none">
                             <path d="M12 2.5L14.8 8.2L21 9.1L16.5 13.5L17.6 19.7L12 16.8L6.4 19.7L7.5 13.5L3 9.1L9.2 8.2L12 2.5Z" fill="#FCE8A6" stroke="#5C4938" stroke-width="2" stroke-linejoin="round"/>
                             <circle cx="10.2" cy="11.8" r="1" fill="#5C4938"/><circle cx="13.8" cy="11.8" r="1" fill="#5C4938"/>
                         </svg>
-                        <span>Google 最低評分</span>
+                        <span>Google 評論幾顆星</span>
                     </div>
                     <div class="flex flex-wrap gap-2 capsule-group-meal" id="adv-group-minRating">
-                        <button type="button" class="capsule-btn active" data-adv-group="minRating" data-value="0">不限評分</button>
-                        <button type="button" class="capsule-btn" data-adv-group="minRating" data-value="4.0">4.0 分以上</button>
-                        <button type="button" class="capsule-btn" data-adv-group="minRating" data-value="4.3">4.3 分以上</button>
-                        <button type="button" class="capsule-btn" data-adv-group="minRating" data-value="4.5">4.5 分以上</button>
-                        <button type="button" class="capsule-btn" data-adv-group="minRating" data-value="4.7">4.7 分以上</button>
+                        <button type="button" class="capsule-btn active" data-adv-group="minRating" data-value="0">不限星等</button>
+                        <button type="button" class="capsule-btn" data-adv-group="minRating" data-value="1"><span class="inline-flex items-center gap-0.5"><svg class="w-3.5 h-3.5 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none"><path d="M12 2.5L14.8 8.2L21 9.1L16.5 13.5L17.6 19.7L12 16.8L6.4 19.7L7.5 13.5L3 9.1L9.2 8.2L12 2.5Z" fill="#FCE8A6" stroke="#5C4938" stroke-width="2" stroke-linejoin="round"/></svg></span><span>1 顆星以上</span></button>
+                        <button type="button" class="capsule-btn" data-adv-group="minRating" data-value="2"><span class="inline-flex items-center gap-0.5"><svg class="w-3.5 h-3.5 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none"><path d="M12 2.5L14.8 8.2L21 9.1L16.5 13.5L17.6 19.7L12 16.8L6.4 19.7L7.5 13.5L3 9.1L9.2 8.2L12 2.5Z" fill="#FCE8A6" stroke="#5C4938" stroke-width="2" stroke-linejoin="round"/></svg><svg class="w-3.5 h-3.5 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none"><path d="M12 2.5L14.8 8.2L21 9.1L16.5 13.5L17.6 19.7L12 16.8L6.4 19.7L7.5 13.5L3 9.1L9.2 8.2L12 2.5Z" fill="#FCE8A6" stroke="#5C4938" stroke-width="2" stroke-linejoin="round"/></svg></span><span>2 顆星以上</span></button>
+                        <button type="button" class="capsule-btn" data-adv-group="minRating" data-value="3"><span class="inline-flex items-center gap-0.5"><svg class="w-3.5 h-3.5 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none"><path d="M12 2.5L14.8 8.2L21 9.1L16.5 13.5L17.6 19.7L12 16.8L6.4 19.7L7.5 13.5L3 9.1L9.2 8.2L12 2.5Z" fill="#FCE8A6" stroke="#5C4938" stroke-width="2" stroke-linejoin="round"/></svg><svg class="w-3.5 h-3.5 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none"><path d="M12 2.5L14.8 8.2L21 9.1L16.5 13.5L17.6 19.7L12 16.8L6.4 19.7L7.5 13.5L3 9.1L9.2 8.2L12 2.5Z" fill="#FCE8A6" stroke="#5C4938" stroke-width="2" stroke-linejoin="round"/></svg><svg class="w-3.5 h-3.5 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none"><path d="M12 2.5L14.8 8.2L21 9.1L16.5 13.5L17.6 19.7L12 16.8L6.4 19.7L7.5 13.5L3 9.1L9.2 8.2L12 2.5Z" fill="#FCE8A6" stroke="#5C4938" stroke-width="2" stroke-linejoin="round"/></svg></span><span>3 顆星以上</span></button>
+                        <button type="button" class="capsule-btn" data-adv-group="minRating" data-value="4"><span class="inline-flex items-center gap-0.5"><svg class="w-3.5 h-3.5 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none"><path d="M12 2.5L14.8 8.2L21 9.1L16.5 13.5L17.6 19.7L12 16.8L6.4 19.7L7.5 13.5L3 9.1L9.2 8.2L12 2.5Z" fill="#FCE8A6" stroke="#5C4938" stroke-width="2" stroke-linejoin="round"/></svg><svg class="w-3.5 h-3.5 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none"><path d="M12 2.5L14.8 8.2L21 9.1L16.5 13.5L17.6 19.7L12 16.8L6.4 19.7L7.5 13.5L3 9.1L9.2 8.2L12 2.5Z" fill="#FCE8A6" stroke="#5C4938" stroke-width="2" stroke-linejoin="round"/></svg><svg class="w-3.5 h-3.5 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none"><path d="M12 2.5L14.8 8.2L21 9.1L16.5 13.5L17.6 19.7L12 16.8L6.4 19.7L7.5 13.5L3 9.1L9.2 8.2L12 2.5Z" fill="#FCE8A6" stroke="#5C4938" stroke-width="2" stroke-linejoin="round"/></svg><svg class="w-3.5 h-3.5 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none"><path d="M12 2.5L14.8 8.2L21 9.1L16.5 13.5L17.6 19.7L12 16.8L6.4 19.7L7.5 13.5L3 9.1L9.2 8.2L12 2.5Z" fill="#FCE8A6" stroke="#5C4938" stroke-width="2" stroke-linejoin="round"/></svg></span><span>4 顆星以上</span></button>
+                        <button type="button" class="capsule-btn" data-adv-group="minRating" data-value="5"><span class="inline-flex items-center gap-0.5"><svg class="w-3.5 h-3.5 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none"><path d="M12 2.5L14.8 8.2L21 9.1L16.5 13.5L17.6 19.7L12 16.8L6.4 19.7L7.5 13.5L3 9.1L9.2 8.2L12 2.5Z" fill="#FCE8A6" stroke="#5C4938" stroke-width="2" stroke-linejoin="round"/></svg><svg class="w-3.5 h-3.5 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none"><path d="M12 2.5L14.8 8.2L21 9.1L16.5 13.5L17.6 19.7L12 16.8L6.4 19.7L7.5 13.5L3 9.1L9.2 8.2L12 2.5Z" fill="#FCE8A6" stroke="#5C4938" stroke-width="2" stroke-linejoin="round"/></svg><svg class="w-3.5 h-3.5 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none"><path d="M12 2.5L14.8 8.2L21 9.1L16.5 13.5L17.6 19.7L12 16.8L6.4 19.7L7.5 13.5L3 9.1L9.2 8.2L12 2.5Z" fill="#FCE8A6" stroke="#5C4938" stroke-width="2" stroke-linejoin="round"/></svg><svg class="w-3.5 h-3.5 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none"><path d="M12 2.5L14.8 8.2L21 9.1L16.5 13.5L17.6 19.7L12 16.8L6.4 19.7L7.5 13.5L3 9.1L9.2 8.2L12 2.5Z" fill="#FCE8A6" stroke="#5C4938" stroke-width="2" stroke-linejoin="round"/></svg><svg class="w-3.5 h-3.5 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none"><path d="M12 2.5L14.8 8.2L21 9.1L16.5 13.5L17.6 19.7L12 16.8L6.4 19.7L7.5 13.5L3 9.1L9.2 8.2L12 2.5Z" fill="#FCE8A6" stroke="#5C4938" stroke-width="2" stroke-linejoin="round"/></svg></span><span>5 顆星</span></button>
                     </div>
                 </div>
 
@@ -1977,7 +2021,7 @@
                     <div class="flex items-center justify-between bg-[#FAF6F0] px-3 py-1.5 rounded-xl border border-[#DFD5C6]"><span>2. 每日首次轉動美食盲盒</span><span id="quest-daily-spin-status" class="font-black text-[#E87A64]">+15 幣</span></div>
                     <div class="flex items-center justify-between bg-[#FAF6F0] px-3 py-1.5 rounded-xl border border-[#DFD5C6]"><span>3. 撰寫店家蝦米評鑑與蓋完食章</span><span class="font-black text-[#E87A64]">+30 幣 / 間</span></div>
                     <div class="flex items-center justify-between bg-[#FAF6F0] px-3 py-1.5 rounded-xl border border-[#DFD5C6]"><span>4. 上傳完食拍立得照片</span><span class="font-black text-[#E87A64]">+50 幣 / 張</span></div>
-                    <div class="flex items-center justify-between bg-[#FAF6F0] px-3 py-1.5 rounded-xl border border-[#DFD5C6]"><span>5. 通報新增一間雲科私房好店</span><span class="font-black text-[#E87A64]">+80 幣 / 間</span></div>
+                    <div class="flex items-center justify-between bg-[#FAF6F0] px-3 py-1.5 rounded-xl border border-[#DFD5C6]"><span>5. 通報新增一間斗六私房好店</span><span class="font-black text-[#E87A64]">+80 幣 / 間</span></div>
                 </div>
             </div>
         </div>
@@ -2000,14 +2044,14 @@
                 </div>
                 <div>
                     <span class="text-xs font-black px-2.5 py-0.5 rounded-full bg-[#A8D8B9] border border-[#5C4938]">擴建蝦米小鎮 (+80 蝦米幣)</span>
-                    <h3 class="font-hand text-2xl font-black text-[#5C4938] mt-0.5">新增雲科私房店家</h3>
+                    <h3 class="font-hand text-2xl font-black text-[#5C4938] mt-0.5">新增斗六私房店家</h3>
                 </div>
             </div>
 
             <div class="space-y-3.5 text-left">
                 <div class="sumikko-card-sm bg-white p-3.5">
                     <label for="custom-store-name" class="block text-xs font-black text-[#5C4938] mb-1.5">1. 店家名稱（必填）*</label>
-                    <input type="text" id="custom-store-name" placeholder="例如：阿琴火雞肉飯、雲科隱藏版蔥油餅..."
+                    <input type="text" id="custom-store-name" placeholder="例如：阿琴火雞肉飯、斗六隱藏版蔥油餅..."
                         class="w-full rounded-xl border-2 border-[#5C4938] bg-[#FAF6F0] px-3 py-2 text-xs sm:text-sm font-bold text-[#5C4938] focus:outline-none focus:bg-white">
                 </div>
 
@@ -2047,7 +2091,7 @@
                 <div class="sumikko-card-sm bg-white p-3.5">
                     <label for="custom-store-zone" class="block text-xs font-black text-[#5C4938] mb-1.5">5. 所在小鎮商圈</label>
                     <select id="custom-store-zone" class="w-full rounded-xl border-2 border-[#5C4938] bg-[#FAF6F0] px-3 py-2 text-xs sm:text-sm font-bold text-[#5C4938]">
-                        <option value="yuntech">雲科校園生活圈（大學路三段周邊）</option>
+                        <option value="douliu_univ">大學路生活圈（大學路三段周邊）</option>
                         <option value="longtan">龍潭路美食街（龍潭南北路商圈）</option>
                         <option value="zhongshan">中山路食堂區（中山路美食長廊）</option>
                         <option value="minsheng">民生南路商圈（民生南路周邊）</option>
@@ -2115,9 +2159,9 @@
             </div>
 
             <div class="flex flex-wrap gap-2 mb-3">
-                <button type="button" data-action="set-preset-loc" data-lat="23.6960" data-lng="120.5365" data-label="雲科正門" class="capsule-btn text-xs bg-white">雲科正門</button>
+                <button type="button" data-action="set-preset-loc" data-lat="23.6960" data-lng="120.5365" data-label="斗六大學路" class="capsule-btn text-xs bg-white">斗六大學路</button>
                 <button type="button" data-action="set-preset-loc" data-lat="23.6928" data-lng="120.5326" data-label="龍潭路美食街" class="capsule-btn text-xs bg-white">龍潭路美食街</button>
-                <button type="button" data-action="set-preset-loc" data-lat="23.6945" data-lng="120.5338" data-label="雲科宿舍區" class="capsule-btn text-xs bg-white">雲科宿舍區</button>
+                <button type="button" data-action="set-preset-loc" data-lat="23.6945" data-lng="120.5338" data-label="斗六人文公園" class="capsule-btn text-xs bg-white">斗六人文公園</button>
                 <button type="button" data-action="set-preset-loc" data-lat="23.7118" data-lng="120.5411" data-label="斗六火車站" class="capsule-btn text-xs bg-white">斗六火車站</button>
             </div>
 
@@ -2133,27 +2177,31 @@
         </div>
     </div>
 
-    <!-- 手機底部浮動導覽列 -->
-    <nav class="sm:hidden fixed bottom-3 left-2.5 right-2.5 z-40 mobile-bottom-nav px-1.5 py-1.5 flex items-center justify-around">
-        <button type="button" id="m-tab-btn-wheel" data-action="switch-tab" data-tab="wheel" class="mobile-nav-item active">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#F9C5BD" stroke="#5C4938" stroke-width="2"/><circle cx="12" cy="12" r="2.8" fill="#FFFFFF" stroke="#5C4938" stroke-width="1.6"/></svg>
+    <!-- 手機底部浮動導覽列 (6 大分頁) -->
+    <nav class="sm:hidden fixed bottom-3 left-2 right-2 z-40 mobile-bottom-nav px-1 py-1.5 flex items-center justify-around">
+        <button type="button" id="m-tab-btn-wheel" data-action="switch-tab" data-tab="wheel" class="mobile-nav-item active px-1.5">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#F9C5BD" stroke="#5C4938" stroke-width="2"/><circle cx="12" cy="12" r="2.8" fill="#FFFFFF" stroke="#5C4938" stroke-width="1.6"/></svg>
             <span>抽美食</span>
         </button>
-        <button type="button" id="m-tab-btn-arcade" data-action="switch-tab" data-tab="arcade" class="mobile-nav-item">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="12" rx="6" fill="#FCE8A6" stroke="#5C4938" stroke-width="2"/><path d="M8 10V14M6 12H10" stroke="#5C4938" stroke-width="2" stroke-linecap="round"/><circle cx="15.5" cy="11" r="1.5" fill="#E87A64"/></svg>
+        <button type="button" id="m-tab-btn-arcade" data-action="switch-tab" data-tab="arcade" class="mobile-nav-item px-1.5">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="12" rx="6" fill="#FCE8A6" stroke="#5C4938" stroke-width="2"/><path d="M8 10V14M6 12H10" stroke="#5C4938" stroke-width="2" stroke-linecap="round"/><circle cx="15.5" cy="11" r="1.5" fill="#E87A64"/></svg>
             <span>遊樂場</span>
         </button>
-        <button type="button" id="m-tab-btn-map" data-action="switch-tab" data-tab="map" class="mobile-nav-item">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M3 6L9 3L15 6L21 3V18L15 21L9 18L3 21V6Z" fill="#BBE2F2" stroke="#5C4938" stroke-width="2" stroke-linejoin="round"/></svg>
-            <span>小鎮地圖</span>
+        <button type="button" id="m-tab-btn-pokedex" data-action="switch-tab" data-tab="pokedex" class="mobile-nav-item px-1.5">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="3" fill="#A8D8B9" stroke="#5C4938" stroke-width="2"/><circle cx="12" cy="11" r="3.5" fill="#FFFFFF" stroke="#5C4938" stroke-width="1.6"/></svg>
+            <span>圖鑑</span>
         </button>
-        <button type="button" id="m-tab-btn-pokedex" data-action="switch-tab" data-tab="pokedex" class="mobile-nav-item">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="3" fill="#A8D8B9" stroke="#5C4938" stroke-width="2"/><circle cx="12" cy="11" r="3.5" fill="#FFFFFF" stroke="#5C4938" stroke-width="1.6"/></svg>
-            <span>圖鑑商店</span>
+        <button type="button" id="m-tab-btn-shop" data-action="switch-tab" data-tab="shop" class="mobile-nav-item px-1.5">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"><path d="M4 10L6 4H18L20 10" fill="#F9C5BD" stroke="#5C4938" stroke-width="2" stroke-linejoin="round"/><rect x="5" y="10" width="14" height="10" rx="2" fill="#FFFDF9" stroke="#5C4938" stroke-width="2"/></svg>
+            <span>商店</span>
         </button>
-        <button type="button" id="m-tab-btn-pocket" data-action="switch-tab" data-tab="pocket" class="mobile-nav-item">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M12 20C12 20 4 14.8 4 9.2C4 6.4 6.2 4.2 9 4.2C10.7 4.2 12 5.2 12 5.2C12 5.2 13.3 4.2 15 4.2C17.8 4.2 20 6.4 20 9.2C20 14.8 12 20 12 20Z" fill="#F9C5BD" stroke="#5C4938" stroke-width="2" stroke-linejoin="round"/></svg>
-            <span>口袋名單</span>
+        <button type="button" id="m-tab-btn-map" data-action="switch-tab" data-tab="map" class="mobile-nav-item px-1.5">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"><path d="M3 6L9 3L15 6L21 3V18L15 21L9 18L3 21V6Z" fill="#BBE2F2" stroke="#5C4938" stroke-width="2" stroke-linejoin="round"/></svg>
+            <span>小鎮</span>
+        </button>
+        <button type="button" id="m-tab-btn-pocket" data-action="switch-tab" data-tab="pocket" class="mobile-nav-item px-1.5">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"><path d="M12 20C12 20 4 14.8 4 9.2C4 6.4 6.2 4.2 9 4.2C10.7 4.2 12 5.2 12 5.2C12 5.2 13.3 4.2 15 4.2C17.8 4.2 20 6.4 20 9.2C20 14.8 12 20 12 20Z" fill="#F9C5BD" stroke="#5C4938" stroke-width="2" stroke-linejoin="round"/></svg>
+            <span>口袋</span>
         </button>
     </nav>
 
@@ -2191,10 +2239,10 @@
                 UNLOCKED_ITEMS: 'sumikko_yuntech_unlocks_v1'
             }),
 
-            YUNTECH_GATE: Object.freeze({ lat: 23.6960, lng: 120.5365 }),
+            DOULIU_CENTER: Object.freeze({ lat: 23.6960, lng: 120.5365 }),
 
             TOWN_ZONES: Object.freeze({
-                yuntech:   { lat: 23.6938, lng: 120.5356 },
+                douliu_univ: { lat: 23.6938, lng: 120.5356 },
                 longtan:   { lat: 23.6955, lng: 120.5362 },
                 zhongshan: { lat: 23.7025, lng: 120.5398 },
                 minsheng:  { lat: 23.7068, lng: 120.5418 },
@@ -2286,6 +2334,13 @@
                 { id: 'melon_bus', name: '哈密瓜菠蘿麵包車', cost: 190, desc: '烤得金黃酥脆的格紋菠蘿麵包胖胖巴士，載著小夥伴散步！', svg: '<svg viewBox="0 0 56 48" class="w-14 h-12"><path d="M9 28C9 14 47 14 47 28V34H9V28Z" fill="#FCE8A6" stroke="#5C4938" stroke-width="2.2"/><circle cx="18" cy="36" r="4.8" fill="#5C4938"/><circle cx="38" cy="36" r="4.8" fill="#5C4938"/></svg>' }
             ]),
 
+            TOWN_DRAW_TOOLS: Object.freeze([
+                { id: 'wheel', name: '幸運轉盤', cost: 0, desc: '預設的 6 格阿蝦米米盲盒轉盤，經典又療癒！', svg: '<svg viewBox="0 0 48 48" class="w-12 h-12"><circle cx="24" cy="24" r="18" fill="#F9C5BD" stroke="#5C4938" stroke-width="2.2"/><path d="M24 6V42M6 24H42" stroke="#5C4938" stroke-width="1.8"/><circle cx="24" cy="24" r="6" fill="#FFFFFF" stroke="#5C4938" stroke-width="2"/></svg>' },
+                { id: 'crystal', name: '魔法水晶球', cost: 100, desc: '輕撫粉彩星雲水晶球，讓阿蝦占卜師預見今日美食！', svg: '<svg viewBox="0 0 48 48" class="w-12 h-12"><circle cx="24" cy="21" r="14" fill="#D9C8EC" stroke="#5C4938" stroke-width="2.2"/><path d="M18 16C19.5 13.5 22 12.5 25 13" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/><path d="M14 35H34L31 41H17L14 35Z" fill="#F3D39A" stroke="#5C4938" stroke-width="2" stroke-linejoin="round"/></svg>' },
+                { id: 'tarot', name: '命運塔羅牌', cost: 120, desc: '三選一 3D 翻牌互動，憑直覺翻出今天的命運餐廳！', svg: '<svg viewBox="0 0 48 48" class="w-12 h-12"><rect x="11" y="7" width="26" height="34" rx="5" fill="#FCE8A6" stroke="#5C4938" stroke-width="2.2"/><path d="M24 14L26.8 20.2L33 23L26.8 25.8L24 32L21.2 25.8L15 23L21.2 20.2L24 14Z" fill="#FFFFFF" stroke="#5C4938" stroke-width="1.8" stroke-linejoin="round"/></svg>' },
+                { id: 'turtle', name: '烏龜殼卜卦', cost: 150, desc: '搖動呆萌小烏龜殼擲出三枚古銅錢，誠心卜出大吉食卦！', svg: '<svg viewBox="0 0 48 48" class="w-12 h-12"><circle cx="24" cy="10" r="5" fill="#A8D8B9" stroke="#5C4938" stroke-width="2"/><ellipse cx="24" cy="27" rx="13" ry="14" fill="#F3D39A" stroke="#5C4938" stroke-width="2.2"/><polygon points="24,19 30,23 30,31 24,35 18,31 18,23" fill="#FCE8A6" stroke="#5C4938" stroke-width="1.8"/></svg>' }
+            ]),
+
             TOWN_DECORATIONS: Object.freeze([
                 { id: 'ferris_wheel', name: '蝦米摩天輪遊樂場', cost: 150, defaultLat: 23.7005, defaultLng: 120.5342, desc: '小鎮最熱鬧的粉彩摩天輪！點擊還可以直接進入遊樂場！', svg: '<svg viewBox="0 0 64 64" class="w-14 h-14"><circle cx="32" cy="28" r="19" stroke="#5C4938" stroke-width="2.4" stroke-dasharray="5 3" fill="none"/><path d="M20 56L32 28L44 56" stroke="#5C4938" stroke-width="2.8" stroke-linecap="round"/><circle cx="32" cy="28" r="6" fill="#FCE8A6" stroke="#5C4938" stroke-width="2.2"/><circle cx="32" cy="9" r="4.5" fill="#F9C5BD" stroke="#5C4938" stroke-width="1.8"/><circle cx="51" cy="28" r="4.5" fill="#A8D8B9" stroke="#5C4938" stroke-width="1.8"/><circle cx="13" cy="28" r="4.5" fill="#BBE2F2" stroke="#5C4938" stroke-width="1.8"/></svg>' },
                 { id: 'picnic_mat', name: '格紋野餐小天地', cost: 90, defaultLat: 23.6932, defaultLng: 120.5328, desc: '鋪在草地上的紅白格紋野餐墊，擺著天婦羅便當與熱茶！', svg: '<svg viewBox="0 0 64 56" class="w-14 h-12"><path d="M8 34L22 18H46L56 34L42 46H16L8 34Z" fill="#F9C5BD" stroke="#5C4938" stroke-width="2.2"/><rect x="24" y="22" width="16" height="12" rx="3" fill="#FCE8A6" stroke="#5C4938" stroke-width="2"/></svg>' },
@@ -2294,10 +2349,10 @@
             ]),
 
             QUIZ_BANK: Object.freeze([
-                { prefix: '阿琴', blank: '火雞肉飯', suffix: '', hint: '提示：雲科周邊超人氣老店！學生最愛點它的噴水雞絲飯與魯肉飯～', options: ['火雞肉飯', '自助餐', '牛肉麵', '臭豆腐'] },
+                { prefix: '阿琴', blank: '火雞肉飯', suffix: '', hint: '提示：斗六超人氣老店！在地人最愛點它的噴水雞絲飯與魯肉飯～', options: ['火雞肉飯', '自助餐', '牛肉麵', '臭豆腐'] },
                 { prefix: '鐵男', blank: '自助餐', suffix: '', hint: '提示：菜色選擇超多、內用有冷氣與免費飲料的學生便當好去處！', options: ['自助餐', '拉麵', '小籠包', '義大利麵'] },
                 { prefix: '大吉祥', blank: '香豆腐', suffix: '', hint: '提示：龍潭路傳奇排隊名店！東北紅湯微辣，內用加麵還可以免費續！', options: ['香豆腐', '火雞肉飯', '羊肉爐', '脆皮雞排'] },
-                { prefix: '澤町', blank: '拉麵', suffix: '', hint: '提示：內用有免費飲料又能免費加飯麵的雲科高 CP 值日料！', options: ['拉麵', '水餃', '蛋餅', '壽司'] },
+                { prefix: '澤町', blank: '拉麵', suffix: '', hint: '提示：內用有免費飲料又能免費加飯麵的斗六高 CP 值日料！', options: ['拉麵', '水餃', '蛋餅', '壽司'] },
                 { prefix: '灰色', blank: '維度', suffix: '', hint: '提示：龍潭路寵物友善餐廳，還有可愛的店貓陪伴用餐！', options: ['維度', '空間', '咖啡', '廚房'] },
                 { prefix: '貳貳壹', blank: '關東煮', suffix: '', hint: '提示：龍潭路高評分 4.9 星的晚餐與宵夜暖胃小攤！', options: ['關東煮', '臭豆腐', '鹽酥雞', '碳烤'] },
                 { prefix: '右邊粉漿醬', blank: '蛋餅', suffix: '', hint: '提示：支援 Line 線上點餐、4.7 星好評的古早味早午餐！', options: ['蛋餅', '蔥油餅', '水煎包', '飯糰'] }
@@ -2388,6 +2443,17 @@
                 if (nowMin >= openMin) return !isClosedOn(dayIdx);
                 if (nowMin < closeMin) return !isClosedOn(prevDayIdx);
                 return false;
+            },
+
+            /**
+             * 依據使用者當地時間自動判斷蝦米小鎮氛圍：
+             * 06:00-15:59 白天、16:00-18:59 夕陽、19:00-05:59 黑夜
+             */
+            getTownAtmosphere(now = new Date()) {
+                const hour = now.getHours();
+                if (hour >= 6 && hour < 16) return 'day';
+                if (hour >= 16 && hour < 19) return 'sunset';
+                return 'night';
             }
         };
 
@@ -2628,7 +2694,7 @@
 
             getActiveAdvancedDescriptors() {
                 const list = [];
-                if (this.minRating > 0) list.push({ key: 'minRating', icon: 'star', label: `${this.minRating} 分以上` });
+                if (this.minRating > 0) list.push({ key: 'minRating', icon: 'star', label: this.minRating >= 5 ? '5 顆星' : `${this.minRating} 顆星以上` });
                 if (this.hasOrderLink) list.push({ key: 'hasOrderLink', icon: 'phone', label: '支援線上點餐' });
                 if (this.petType === 'any') list.push({ key: 'petType', icon: 'pet', label: '有店貓/狗' });
                 if (this.petType === 'cat') list.push({ key: 'petType', icon: 'cat', label: '有店貓' });
@@ -2725,6 +2791,7 @@
                     activeVehiclesOnMap: ['shrimp_car'],
                     decors: ['ferris_wheel'],
                     activeDecorsOnMap: ['ferris_wheel'],
+                    drawTools: ['wheel'],
                     townAtmosphere: 'day',
                     customTownPositions: {}
                 };
@@ -2755,7 +2822,8 @@
                         mascots: savedUnlocks.mascots?.length ? savedUnlocks.mascots : ['shrimp', 'rice'],
                         houseSkins: savedUnlocks.houseSkins?.length ? savedUnlocks.houseSkins : ['classic'],
                         vehicles: savedUnlocks.vehicles?.length ? savedUnlocks.vehicles : ['shrimp_car'],
-                        decors: savedUnlocks.decors?.length ? savedUnlocks.decors : ['ferris_wheel']
+                        decors: savedUnlocks.decors?.length ? savedUnlocks.decors : ['ferris_wheel'],
+                        drawTools: savedUnlocks.drawTools?.length ? savedUnlocks.drawTools : ['wheel']
                     };
                 }
             }
@@ -2971,7 +3039,8 @@
                     shrimp: '<svg class="w-5 h-5 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none"><path d="M16 5C18 2 21 4 19 7C22 6 22 10 18 10Z" fill="#E87A64" stroke="#5C4938" stroke-width="1.5" stroke-linejoin="round"/><path d="M6 10C3 14 5 20 11 20C17 20 19 15 17 10C15 6 9 6 6 10Z" fill="#F3D39A" stroke="#5C4938" stroke-width="1.8"/><circle cx="9.5" cy="13.5" r="1.1" fill="#5C4938"/><circle cx="14" cy="13.5" r="1.1" fill="#5C4938"/></svg>',
                     sun: '<svg class="w-4 h-4 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" fill="#FCE8A6" stroke="#5C4938" stroke-width="2"/><path d="M12 3V5M12 19V21M3 12H5M19 12H21M5.6 5.6L7 7M17 17L18.4 18.4M18.4 5.6L17 7M7 17L5.6 18.4" stroke="#5C4938" stroke-width="2" stroke-linecap="round"/></svg>',
                     sunset: '<svg class="w-4 h-4 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none"><path d="M4 16H20" stroke="#5C4938" stroke-width="2" stroke-linecap="round"/><path d="M7 16C7 13.2 9.2 11 12 11C14.8 11 17 13.2 17 16" fill="#F7A072" stroke="#5C4938" stroke-width="2"/><path d="M12 6V8M6.5 9.5L8 11M17.5 9.5L16 11" stroke="#5C4938" stroke-width="1.8" stroke-linecap="round"/></svg>',
-                    moon: '<svg class="w-4 h-4 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none"><path d="M18 14.5A6.5 6.5 0 0 1 9.5 6A7 7 0 1 0 18 14.5Z" fill="#D9C8EC" stroke="#5C4938" stroke-width="2" stroke-linejoin="round"/></svg>'
+                    moon: '<svg class="w-4 h-4 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none"><path d="M18 14.5A6.5 6.5 0 0 1 9.5 6A7 7 0 1 0 18 14.5Z" fill="#D9C8EC" stroke="#5C4938" stroke-width="2" stroke-linejoin="round"/></svg>',
+                    lock: '<svg class="w-3.5 h-3.5 inline-block flex-shrink-0" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="10" rx="3" fill="#FCE8A6" stroke="#5C4938" stroke-width="2"/><path d="M8 11V8A4 4 0 0 1 16 8V11" stroke="#5C4938" stroke-width="2" stroke-linecap="round"/></svg>'
                 };
                 return icons[name] || '';
             },
@@ -3167,7 +3236,7 @@
                     <path d="M 900 70 Q 920 480 890 780 T 910 1430" stroke="#FFFDF9" stroke-width="28" fill="none"/>
                     <g opacity="0.85">
                         <rect x="780" y="995" width="150" height="30" rx="15" fill="#FCE8A6" stroke="#5C4938" stroke-width="2"/>
-                        <text x="855" y="1015" text-anchor="middle" fill="#5C4938" font-size="15" font-weight="900">雲科校園生活圈</text>
+                        <text x="855" y="1015" text-anchor="middle" fill="#5C4938" font-size="15" font-weight="900">大學路生活圈</text>
                         <rect x="490" y="700" width="140" height="28" rx="14" fill="#F9C5BD" stroke="#5C4938" stroke-width="2"/>
                         <text x="560" y="719" text-anchor="middle" fill="#5C4938" font-size="14" font-weight="900">龍潭路美食街</text>
                         <rect x="830" y="455" width="140" height="28" rx="14" fill="#A8D8B9" stroke="#5C4938" stroke-width="2"/>
@@ -3373,7 +3442,7 @@
 
                 if (!this.fullMap) {
                     this.fullMap = L.map('full-explore-map', { attributionControl: false, minZoom: 12, maxZoom: 18 })
-                        .setView([AppConfig.YUNTECH_GATE.lat, AppConfig.YUNTECH_GATE.lng], 14);
+                        .setView([AppConfig.DOULIU_CENTER.lat, AppConfig.DOULIU_CENTER.lng], 14);
                     this.addWorldLayer(this.fullMap);
                     this.fullMarkersLayer = L.layerGroup().addTo(this.fullMap);
                     this.townLifeLayer = L.layerGroup().addTo(this.fullMap);
@@ -3445,7 +3514,7 @@
                 u.mascots.forEach((mId) => {
                     const ch = AppConfig.MASCOT_CHARACTERS.find((c) => c.id === mId);
                     if (!ch) return;
-                    const pos = u.customTownPositions[`mascot_${mId}`] || this.DEFAULT_MASCOT_SPOTS[mId] || AppConfig.YUNTECH_GATE;
+                    const pos = u.customTownPositions[`mascot_${mId}`] || this.DEFAULT_MASCOT_SPOTS[mId] || AppConfig.DOULIU_CENTER;
                     const icon = L.divIcon({
                         className: 'custom-town-mascot', iconSize: [48, 48], iconAnchor: [24, 42], popupAnchor: [0, -38],
                         html: `<div class="w-12 h-12 rounded-full bg-white/95 border-2 border-[#5C4938] flex items-center justify-center shadow-[0_3px_0_#5C4938] squishy-idle p-0.5 cursor-grab active:cursor-grabbing">${ch.svg.replace('w-16 h-16', 'w-10 h-10')}</div>`
@@ -3488,7 +3557,7 @@
                 activeVehicles.forEach((vId) => {
                     const vObj = AppConfig.TOWN_VEHICLES.find((v) => v.id === vId);
                     if (!vObj) return;
-                    const pos = u.customTownPositions[`vehicle_${vId}`] || this.DEFAULT_VEHICLE_SPOTS[vId] || AppConfig.YUNTECH_GATE;
+                    const pos = u.customTownPositions[`vehicle_${vId}`] || this.DEFAULT_VEHICLE_SPOTS[vId] || AppConfig.DOULIU_CENTER;
 
                     const icon = L.divIcon({
                         className: 'custom-town-vehicle', iconSize: [56, 48], iconAnchor: [28, 40], popupAnchor: [0, -36],
@@ -3630,23 +3699,22 @@
                 btn.className = this.isRoamRunning ? 'capsule-btn bg-[#F9C5BD] text-xs' : 'capsule-btn bg-white text-xs';
             }
 
-            cycleAtmosphere() {
-                const modes = ['day', 'sunset', 'night'];
-                const labels = { day: '暖陽白天', sunset: '焦糖夕陽', night: '星光宵夜' };
-                const u = this.app.userState.unlocks;
-                u.townAtmosphere = modes[(modes.indexOf(u.townAtmosphere) + 1) % modes.length];
-                this.app.userState.saveUnlocks();
-                this.applyAtmosphereUI();
-                this.app.notifier.show(`小鎮時光切換為「${labels[u.townAtmosphere]}」！`);
-            }
-
             applyAtmosphereUI() {
                 const mapEl = document.getElementById('full-explore-map');
+                const badge = document.getElementById('town-time-badge');
                 const txt = document.getElementById('btn-town-time-text');
-                const meta = { day: { icon: 'sun', label: '暖陽白天' }, sunset: { icon: 'sunset', label: '焦糖夕陽' }, night: { icon: 'moon', label: '星光宵夜' } };
-                const mode = this.app.userState.unlocks.townAtmosphere || 'day';
+                const meta = {
+                    day:    { icon: 'sun',    label: '暖陽白天（自動）', bg: 'bg-[#FFF9E6]' },
+                    sunset: { icon: 'sunset', label: '焦糖夕陽（自動）', bg: 'bg-[#FCE8D5]' },
+                    night:  { icon: 'moon',   label: '星光黑夜（自動）', bg: 'bg-[#EAE3F7]' }
+                };
+                const mode = TimeUtils.getTownAtmosphere(new Date());
                 const cur = meta[mode] || meta.day;
                 if (txt) txt.innerHTML = `${TemplateHelpers.miniIcon(cur.icon)}<span>${cur.label}</span>`;
+                if (badge) {
+                    badge.classList.remove('bg-[#FFF9E6]', 'bg-[#FCE8D5]', 'bg-[#EAE3F7]');
+                    badge.classList.add(cur.bg);
+                }
                 if (!mapEl) return;
                 mapEl.classList.remove('town-time-sunset', 'town-time-night');
                 if (mode === 'sunset') mapEl.classList.add('town-time-sunset');
@@ -3655,9 +3723,9 @@
 
             openLocationPicker() {
                 this.app.modalCtrl.showModal('location-picker-modal');
-                const initLat = this.app.userCoords?.lat ?? AppConfig.YUNTECH_GATE.lat;
-                const initLng = this.app.userCoords?.lng ?? AppConfig.YUNTECH_GATE.lng;
-                this.pendingPickedLoc = { lat: initLat, lng: initLng, label: this.app.userCoords?.label || '雲科正門' };
+                const initLat = this.app.userCoords?.lat ?? AppConfig.DOULIU_CENTER.lat;
+                const initLng = this.app.userCoords?.lng ?? AppConfig.DOULIU_CENTER.lng;
+                this.pendingPickedLoc = { lat: initLat, lng: initLng, label: this.app.userCoords?.label || '斗六市中心' };
 
                 setTimeout(() => {
                     const el = document.getElementById('location-picker-map');
@@ -3788,8 +3856,33 @@
                 ]);
             }
 
+            syncDrawModeLocksUI() {
+                const owned = this.app.userState.unlocks.drawTools || ['wheel'];
+                document.querySelectorAll('#draw-mode-switcher [data-mode]').forEach((btn) => {
+                    const mode = btn.dataset.mode;
+                    const isUnlocked = owned.includes(mode);
+                    btn.classList.toggle('opacity-70', !isUnlocked);
+                    let lockEl = btn.querySelector('.draw-lock-icon');
+                    if (!isUnlocked && !lockEl) {
+                        lockEl = document.createElement('span');
+                        lockEl.className = 'draw-lock-icon inline-flex items-center ml-0.5';
+                        lockEl.innerHTML = TemplateHelpers.miniIcon('lock');
+                        btn.appendChild(lockEl);
+                    } else if (isUnlocked && lockEl) {
+                        lockEl.remove();
+                    }
+                });
+            }
+
             switchDrawMode(mode) {
                 if (this.isSpinning || !this.MODE_META[mode]) return;
+                const owned = this.app.userState.unlocks.drawTools || ['wheel'];
+                if (!owned.includes(mode)) {
+                    const tool = AppConfig.TOWN_DRAW_TOOLS.find((t) => t.id === mode);
+                    const label = tool ? `${tool.name}（${tool.cost} 蝦米幣）` : '此抽選工具';
+                    this.app.notifier.show(`尚未解鎖${label}！請先到「蝦米商店 → 抽選工具」購買喔～`);
+                    return;
+                }
                 this.activeMode = mode;
 
                 ['wheel', 'crystal', 'tarot', 'turtle'].forEach((m) => {
@@ -4784,13 +4877,20 @@
             }
 
             switchSubTab(subTab) {
-                ['food', 'mascots', 'townshop'].forEach((st) => {
-                    document.getElementById(`subtab-panel-${st}`).classList.toggle('hidden', st !== subTab);
-                    document.getElementById(`subtab-btn-${st}`).classList.toggle('active', st === subTab);
+                ['food', 'mascots'].forEach((st) => {
+                    document.getElementById(`subtab-panel-${st}`)?.classList.toggle('hidden', st !== subTab);
+                    document.getElementById(`subtab-btn-${st}`)?.classList.toggle('active', st === subTab);
                 });
                 if (subTab === 'food') this.renderPokedex();
-                else if (subTab === 'mascots') this.renderMascots();
-                else this.renderTownShop();
+                else this.renderMascots();
+            }
+
+            switchShopSubTab(subTab) {
+                ['drawtools', 'townshop'].forEach((st) => {
+                    document.getElementById(`shop-subtab-panel-${st}`)?.classList.toggle('hidden', st !== subTab);
+                    document.getElementById(`shop-subtab-btn-${st}`)?.classList.toggle('active', st === subTab);
+                });
+                this.renderTownShop();
             }
 
             renderPocket() {
@@ -4850,7 +4950,7 @@
                 document.getElementById('pokedex-progress-bar').style.width = `${pct}%`;
 
                 const rank = stampedCount >= 30 ? '傳說中的黃金炸蝦大王'
-                    : stampedCount >= 15 ? '雲科美食地圖探險家'
+                    : stampedCount >= 15 ? '斗六美食地圖探險家'
                     : stampedCount >= 5 ? '龍潭路散步小飯糰'
                     : stampedCount >= 1 ? '剛出油鍋的酥脆小炸蝦'
                     : '餓肚肚的美食小新手';
@@ -4954,6 +5054,15 @@
 
             renderTownShop() {
                 const u = this.app.userState.unlocks;
+                const ownedTools = u.drawTools || ['wheel'];
+                const drawGrid = document.getElementById('shop-drawtools-grid');
+                if (drawGrid) {
+                    drawGrid.innerHTML = AppConfig.TOWN_DRAW_TOOLS.map((t) => {
+                        const owned = ownedTools.includes(t.id);
+                        const active = this.app.wheelCtrl.activeMode === t.id;
+                        return `<div class="sumikko-card-sm p-4 flex flex-col justify-between gap-3 text-center"><div class="flex flex-col items-center"><div class="w-16 h-16 rounded-2xl bg-[#FAF6F0] border-2 border-[#5C4938] flex items-center justify-center mb-2">${t.svg}</div><h4 class="font-hand text-base font-black">${t.name}</h4><p class="text-xs font-bold text-[#857262] mt-1">${t.desc}</p></div><button type="button" data-action="shop-drawtool" data-id="${t.id}" class="capsule-btn w-full text-xs py-1.5 ${active ? 'bg-[#A8D8B9]' : (owned ? 'bg-white' : 'bg-[#FCE8A6]')}">${active ? '目前使用中' : (owned ? '已解鎖 (去使用)' : `購買 (${t.cost} 幣)`)}</button></div>`;
+                    }).join('');
+                }
                 document.getElementById('shop-houses-grid').innerHTML = AppConfig.TOWN_HOUSE_SKINS.map((s) => {
                     const owned = u.houseSkins.includes(s.id);
                     const active = u.activeHouseSkin === s.id;
@@ -5020,7 +5129,7 @@
                 document.getElementById('modal-fav-pill').textContent = d.fav ? '已收藏' : '加入口袋';
                 document.getElementById('modal-fav-pill').className = `px-2.5 py-1 rounded-full text-xs font-black border-2 border-[#5C4938] ${d.fav ? 'bg-[#F9C5BD]' : 'bg-[#FAF6F0]'}`;
 
-                const labels = ['尚未評分', '1隻蝦：嚐鮮即可', '2隻蝦：還算不錯', '3隻蝦：安心美味', '4隻蝦：超推好店', '5隻蝦：雲科神級必吃！'];
+                const labels = ['尚未評分', '1隻蝦：嚐鮮即可', '2隻蝦：還算不錯', '3隻蝦：安心美味', '4隻蝦：超推好店', '5隻蝦：斗六神級必吃！'];
                 document.getElementById('modal-shrimp-score-text').textContent = labels[d.rating] || '尚未評分';
 
                 document.getElementById('modal-shrimp-stars').innerHTML = [1, 2, 3, 4, 5].map((i) => {
@@ -5083,19 +5192,127 @@
                 canvas.width = 400;
                 canvas.height = 280;
                 const ctx = canvas.getContext('2d');
+
+                // 溫暖奶油格紋餐布背景
                 ctx.fillStyle = '#FFF9E6';
                 ctx.fillRect(0, 0, 400, 280);
+                ctx.strokeStyle = '#F3ECE1';
+                ctx.lineWidth = 2;
+                for (let x = 0; x < 400; x += 24) {
+                    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 280); ctx.stroke();
+                }
+                for (let y = 0; y < 280; y += 24) {
+                    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(400, y); ctx.stroke();
+                }
+
+                // 白色大餐盤與內圈裝飾線
                 ctx.fillStyle = '#FFFFFF';
                 ctx.strokeStyle = '#5C4938';
                 ctx.lineWidth = 4;
                 ctx.beginPath();
-                ctx.ellipse(200, 155, 125, 72, 0, 0, Math.PI * 2);
+                ctx.ellipse(200, 155, 130, 74, 0, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.stroke();
+
+                ctx.strokeStyle = '#EFE6D8';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.ellipse(200, 155, 108, 56, 0, 0, Math.PI * 2);
+                ctx.stroke();
+
+                // 左側主角：阿蝦（紅珊瑚蝦尾 + 金黃酥脆炸蝦身 + 腮紅豆豆眼 + w 嘴）
+                ctx.strokeStyle = '#5C4938';
+                ctx.lineWidth = 3.2;
+                ctx.lineJoin = 'round';
+                ctx.lineCap = 'round';
+                ctx.fillStyle = '#E87A64';
+                ctx.beginPath();
+                ctx.moveTo(136, 134);
+                ctx.quadraticCurveTo(112, 114, 126, 106);
+                ctx.quadraticCurveTo(140, 102, 146, 124);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#F3D39A';
+                ctx.beginPath();
+                ctx.ellipse(162, 150, 38, 28, -0.15, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#5C4938';
+                ctx.beginPath();
+                ctx.arc(151, 146, 2.8, 0, Math.PI * 2);
+                ctx.arc(173, 146, 2.8, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#F59B90';
+                ctx.beginPath();
+                ctx.ellipse(144, 153, 5, 3, 0, 0, Math.PI * 2);
+                ctx.ellipse(180, 153, 5, 3, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.moveTo(157, 152);
+                ctx.quadraticCurveTo(160, 156, 163, 152);
+                ctx.quadraticCurveTo(166, 156, 169, 152);
+                ctx.stroke();
+
+                // 右側主角：米米（白胖飯糰 + 紅梅子 + 海苔圍兜兜 + 腮紅豆豆眼）
+                ctx.fillStyle = '#FFFFFF';
+                ctx.beginPath();
+                ctx.moveTo(240, 114);
+                ctx.quadraticCurveTo(276, 124, 272, 164);
+                ctx.quadraticCurveTo(240, 180, 208, 164);
+                ctx.quadraticCurveTo(204, 124, 240, 114);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#E87A64';
+                ctx.beginPath();
+                ctx.arc(240, 122, 5.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#5C4938';
+                ctx.fillRect(225, 156, 30, 18);
+
+                ctx.beginPath();
+                ctx.arc(229, 144, 2.8, 0, Math.PI * 2);
+                ctx.arc(251, 144, 2.8, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#F9C5BD';
+                ctx.beginPath();
+                ctx.ellipse(222, 150, 5, 3, 0, 0, Math.PI * 2);
+                ctx.ellipse(258, 150, 5, 3, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.moveTo(236, 148);
+                ctx.lineTo(244, 148);
+                ctx.stroke();
+
+                // 餐盤小配菜：薄荷綠花椰菜與粉彩小星星
+                ctx.fillStyle = '#A8D8B9';
+                ctx.beginPath();
+                ctx.arc(118, 172, 10, 0, Math.PI * 2);
+                ctx.arc(128, 178, 9, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#FCE8A6';
+                ctx.beginPath();
+                ctx.arc(286, 166, 9, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                // 店名與完食認證日期
                 ctx.fillStyle = '#5C4938';
                 ctx.font = '900 22px "Zen Maru Gothic", sans-serif';
                 ctx.textAlign = 'center';
-                ctx.fillText(`${this.activeStoreName || '雲科美味好店'}`, 200, 50);
+                ctx.fillText(`${this.activeStoreName || '斗六美味好店'}`, 200, 48);
                 ctx.fillStyle = '#E87A64';
                 ctx.font = '700 14px "Zen Maru Gothic", sans-serif';
                 ctx.fillText(`呷蝦米完食認證 · ${FormatUtils.getTodayIsoDate()}`, 200, 255);
@@ -5209,7 +5426,7 @@
                 if (!name) { this.app.notifier.show('請先輸入私房店家的名稱喔！'); nameInput.focus(); return; }
                 if (this.app.repo.findByName(name)) { this.app.notifier.show(`「${name}」已經在手帳裡囉！`); return; }
 
-                const zone = AppConfig.TOWN_ZONES[document.getElementById('custom-store-zone').value] || AppConfig.TOWN_ZONES.yuntech;
+                const zone = AppConfig.TOWN_ZONES[document.getElementById('custom-store-zone').value] || AppConfig.TOWN_ZONES.douliu_univ;
                 const openRaw = document.getElementById('custom-store-open').value.trim() || '11:00-20:30';
                 const parts = openRaw.split('-').map((p) => TimeUtils.cleanTime(p));
 
@@ -5284,11 +5501,14 @@
             async init() {
                 this.bindGlobalEvents();
                 this.syncAllUI();
+                this.mapCtrl.applyAtmosphereUI();
+                clearInterval(this.atmosphereTimer);
+                this.atmosphereTimer = setInterval(() => this.mapCtrl.applyAtmosphereUI(), 60000);
 
                 const { isFallback, count } = await this.repo.loadAll();
                 const statusDiv = document.getElementById('sync-status');
                 statusDiv.className = 'sumikko-card-sm px-3.5 py-1.5 bg-[#EAF6EE] flex items-center gap-2 text-xs font-black justify-center';
-                statusDiv.innerHTML = `${TemplateHelpers.miniIcon('check')}<span>${isFallback ? `已備妥 ${count} 間雲科美食清單` : `已同步 ${count} 間雲科美食！`}</span>`;
+                statusDiv.innerHTML = `${TemplateHelpers.miniIcon('check')}<span>${isFallback ? `已備妥 ${count} 間斗六美食清單` : `已同步 ${count} 間斗六美食！`}</span>`;
 
                 document.getElementById('btn-draw').disabled = false;
                 document.getElementById('wheel-center-btn').disabled = false;
@@ -5334,6 +5554,8 @@
                 const checkedIn = eco.lastCheckInDate === FormatUtils.getTodayIsoDate();
                 document.getElementById('header-coin-balance').textContent = eco.coins.toLocaleString();
                 document.getElementById('collection-coin-label').textContent = eco.coins.toLocaleString();
+                const shopCoin = document.getElementById('shop-coin-label');
+                if (shopCoin) shopCoin.textContent = eco.coins.toLocaleString();
                 document.getElementById('checkin-red-dot').classList.toggle('hidden', checkedIn);
                 document.getElementById('header-checkin-btn-text').textContent = checkedIn ? '今日已簽到' : '每日簽到';
 
@@ -5347,6 +5569,7 @@
             syncAllUI() {
                 this.syncEconomyUI();
                 this.refreshFilterMetrics();
+                this.wheelCtrl.syncDrawModeLocksUI();
 
                 const favLen = this.userState.favorites.length;
                 document.getElementById('nav-pocket-badge').textContent = String(favLen);
@@ -5367,8 +5590,8 @@
             }
 
             switchTab(tabName) {
-                ['wheel', 'arcade', 'pocket', 'pokedex', 'map'].forEach((t) => {
-                    document.getElementById(`tab-panel-${t}`).classList.toggle('hidden', t !== tabName);
+                ['wheel', 'arcade', 'pocket', 'pokedex', 'shop', 'map'].forEach((t) => {
+                    document.getElementById(`tab-panel-${t}`)?.classList.toggle('hidden', t !== tabName);
                     document.getElementById(`tab-btn-${t}`)?.classList.toggle('active', t === tabName);
                     document.getElementById(`m-tab-btn-${t}`)?.classList.toggle('active', t === tabName);
                 });
@@ -5381,7 +5604,8 @@
 
                 if (tabName === 'arcade') this.arcadeCtrl.syncDailyLimitUI();
                 if (tabName === 'pocket') this.collectionCtrl.renderPocket();
-                if (tabName === 'pokedex') { this.collectionCtrl.renderPokedex(); this.collectionCtrl.renderMascots(); this.collectionCtrl.renderTownShop(); }
+                if (tabName === 'pokedex') { this.collectionCtrl.renderPokedex(); this.collectionCtrl.renderMascots(); }
+                if (tabName === 'shop') this.collectionCtrl.renderTownShop();
                 if (tabName === 'map') setTimeout(() => this.mapCtrl.renderFullMap(), 80);
             }
 
@@ -5407,7 +5631,7 @@
                 };
 
                 if (!navigator.geolocation) {
-                    applyCoords(AppConfig.YUNTECH_GATE.lat, AppConfig.YUNTECH_GATE.lng, '雲科校門(預設)', '瀏覽器不支援定位，已先以雲科校門為出發點（可拖曳阿蝦微調）！');
+                    applyCoords(AppConfig.DOULIU_CENTER.lat, AppConfig.DOULIU_CENTER.lng, '斗六市中心(預設)', '瀏覽器不支援定位，已先以斗六市中心為出發點（可拖曳阿蝦微調）！');
                     return;
                 }
 
@@ -5430,10 +5654,10 @@
                         };
                         const reason = reasonMap[err?.code] || '無法取得即時定位';
                         applyCoords(
-                            AppConfig.YUNTECH_GATE.lat,
-                            AppConfig.YUNTECH_GATE.lng,
-                            '雲科校門(預設)',
-                            `${reason}，已先以雲科校門為出發點（可拖曳地圖上的阿蝦調整）！`
+                            AppConfig.DOULIU_CENTER.lat,
+                            AppConfig.DOULIU_CENTER.lng,
+                            '斗六市中心(預設)',
+                            `${reason}，已先以斗六市中心為出發點（可拖曳地圖上的阿蝦調整）！`
                         );
                     },
                     { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
@@ -5519,7 +5743,8 @@
                     }
                     case 'switch-tab': this.switchTab(el.dataset.tab); break;
                     case 'switch-subtab': this.collectionCtrl.switchSubTab(el.dataset.subtab); break;
-                    case 'open-townshop': this.switchTab('pokedex'); this.collectionCtrl.switchSubTab('townshop'); break;
+                    case 'switch-shop-subtab': this.collectionCtrl.switchShopSubTab(el.dataset.subtab); break;
+                    case 'open-townshop': this.switchTab('shop'); this.collectionCtrl.switchShopSubTab('townshop'); break;
                     case 'spin-wheel': this.wheelCtrl.startSpin(); break;
                     case 'switch-draw-mode': this.wheelCtrl.switchDrawMode(el.dataset.mode); break;
                     case 'pick-tarot': this.wheelCtrl.startSpin(Number(el.dataset.index)); break;
@@ -5548,7 +5773,7 @@
                     case 'set-preset-loc': this.mapCtrl.setPickerPreset(parseFloat(el.dataset.lat), parseFloat(el.dataset.lng), el.dataset.label); break;
                     case 'confirm-picked-loc': this.mapCtrl.confirmPickedLocation(); break;
                     case 'locate-full-map': this.locateUser(() => { if (this.mapCtrl.fullMap && this.userCoords) this.mapCtrl.fullMap.setView([this.userCoords.lat, this.userCoords.lng], 16); }); break;
-                    case 'center-map': this.mapCtrl.fullMap?.setView([AppConfig.YUNTECH_GATE.lat, AppConfig.YUNTECH_GATE.lng], 15); break;
+                    case 'center-map': this.mapCtrl.fullMap?.setView([AppConfig.DOULIU_CENTER.lat, AppConfig.DOULIU_CENTER.lng], 15); break;
 
                     // 進階篩選彈窗操作
                     case 'open-advanced-filter': this.advFilterCtrl.open(); break;
@@ -5694,6 +5919,30 @@
                         this.notifier.show(`已解鎖「${ch.name}」！`);
                         break;
                     }
+                    case 'shop-drawtool': {
+                        const t = AppConfig.TOWN_DRAW_TOOLS.find((x) => x.id === el.dataset.id);
+                        if (!t) return;
+                        const u = this.userState.unlocks;
+                        if (!Array.isArray(u.drawTools)) u.drawTools = ['wheel'];
+                        if (!u.drawTools.includes(t.id)) {
+                            if (!this.userState.spendCoins(t.cost)) {
+                                this.notifier.show(`蝦米幣不足喔！購買「${t.name}」需要 ${t.cost} 枚蝦米幣`);
+                                return;
+                            }
+                            u.drawTools.push(t.id);
+                            this.userState.saveUnlocks();
+                            this.wheelCtrl.syncDrawModeLocksUI();
+                            this.collectionCtrl.renderTownShop();
+                            this.syncAllUI();
+                            this.notifier.fireConfetti();
+                            this.notifier.show(`購買成功！已解鎖「${t.name}」，快去抽美食頁試玩吧！`);
+                        } else {
+                            this.switchTab('wheel');
+                            this.wheelCtrl.switchDrawMode(t.id);
+                            this.notifier.show(`已切換抽選工具為「${t.name}」！`);
+                        }
+                        break;
+                    }
                     case 'shop-house': {
                         const s = AppConfig.TOWN_HOUSE_SKINS.find((x) => x.id === el.dataset.id);
                         if (!s) return;
@@ -5747,7 +5996,6 @@
                     }
 
                     // 地圖裝潢控制
-                    case 'cycle-atmosphere': this.mapCtrl.cycleAtmosphere(); break;
                     case 'toggle-cruise': this.mapCtrl.toggleCruise(); break;
                     case 'randomize-town': {
                         const u = this.userState.unlocks;

@@ -1345,9 +1345,19 @@
                             <path d="M29.5 34.5Q31 36.5 32.5 34.5Q34 36.5 35.5 34.5" stroke="#5C4938" stroke-width="1.6" fill="none" stroke-linecap="round"/>
                         </svg>
                         <h3 id="quiz-overlay-title" class="font-hand text-2xl font-black text-[#5C4938]">斗六店名猜猜樂（限時 45 秒）</h3>
-                        <p id="quiz-overlay-desc" class="text-xs sm:text-sm font-bold text-[#857262] mt-1.5 mb-4">
+                        <p id="quiz-overlay-desc" class="text-xs sm:text-sm font-bold text-[#857262] mt-1.5 mb-3">
                             題目隨機從斗六店家洗牌抽出不重複，且隨機挖空前、中、後段字詞！每答對 1 題結算 +15 蝦米幣（每日限玩 1 次）。
                         </p>
+                        <div id="quiz-reward-summary" class="hidden w-full max-w-sm sumikko-card-sm bg-[#FFF9E6] px-4 py-3 mb-4 text-center">
+                            <div id="quiz-reward-score-line" class="text-xs font-bold text-[#857262]">今日戰績：答對 0 題</div>
+                            <div class="mt-1 flex items-center justify-center gap-1.5">
+                                <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 28 28" fill="none">
+                                    <circle cx="14" cy="14" r="11" fill="#FCE8A6" stroke="#5C4938" stroke-width="2"/>
+                                    <circle cx="14" cy="14" r="7.5" fill="#F3D39A" stroke="#D9B472" stroke-width="1.2"/>
+                                </svg>
+                                <span id="quiz-reward-coin-line" class="font-hand text-xl font-black text-[#E87A64]">本遊戲已賺取 +0 枚蝦米幣</span>
+                            </div>
+                        </div>
                         <button type="button" id="btn-start-quiz-main" data-action="start-quiz" class="spin-main-btn max-w-xs py-2.5 text-base">
                             <span id="quiz-overlay-btn-text">點我開始 45 秒挑戰</span>
                         </button>
@@ -1415,7 +1425,17 @@
                                 <circle cx="33" cy="33" r="2" fill="#5C4938"/><circle cx="47" cy="33" r="2" fill="#5C4938"/>
                             </svg>
                             <h3 id="catcher-overlay-title" class="font-hand text-2xl font-black text-[#5C4938]">阿蝦米米接美食大作戰</h3>
-                            <p id="catcher-overlay-desc" class="text-xs font-bold text-[#857262] mt-1 mb-4">接越多美食，結算就能換越多酥脆蝦米幣喔！</p>
+                            <p id="catcher-overlay-desc" class="text-xs font-bold text-[#857262] mt-1 mb-3">接越多美食，結算就能換越多酥脆蝦米幣喔！</p>
+                            <div id="catcher-reward-summary" class="hidden w-full max-w-xs sumikko-card-sm bg-[#FFF9E6] px-4 py-3 mb-4 text-center">
+                                <div id="catcher-reward-score-line" class="text-xs font-bold text-[#857262]">今日戰績：總分 0 分</div>
+                                <div class="mt-1 flex items-center justify-center gap-1.5">
+                                    <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 28 28" fill="none">
+                                        <circle cx="14" cy="14" r="11" fill="#FCE8A6" stroke="#5C4938" stroke-width="2"/>
+                                        <circle cx="14" cy="14" r="7.5" fill="#F3D39A" stroke="#D9B472" stroke-width="1.2"/>
+                                    </svg>
+                                    <span id="catcher-reward-coin-line" class="font-hand text-xl font-black text-[#E87A64]">本遊戲已賺取 +0 枚蝦米幣</span>
+                                </div>
+                            </div>
                             <button type="button" id="btn-start-catcher-main" data-action="start-catcher" class="spin-main-btn max-w-xs py-2.5 text-base">
                                 <span id="catcher-overlay-btn-text">點我開始遊戲</span>
                             </button>
@@ -2782,7 +2802,7 @@
                 this.reviews = {};
                 this.hiddenToday = [];
                 this.customStores = [];
-                this.economy = { coins: 50, streak: 0, lastCheckInDate: '', lastSpinRewardDate: '', lastQuizPlayDate: '', lastCatcherPlayDate: '' };
+                this.economy = { coins: 50, streak: 0, lastCheckInDate: '', lastSpinRewardDate: '', lastQuizPlayDate: '', lastQuizScore: 0, lastQuizCoins: 0, lastCatcherPlayDate: '', lastCatcherScore: 0, lastCatcherCoins: 0 };
                 this.unlocks = {
                     mascots: ['shrimp', 'rice'],
                     houseSkins: ['classic'],
@@ -4262,10 +4282,21 @@
                 }
                 if (quizTopBtn) quizTopBtn.disabled = quizPlayed || this.quiz.isRunning;
                 if (quizMainBtn) quizMainBtn.disabled = quizPlayed;
+                const eco = this.app.userState.economy;
+                const quizBox = document.getElementById('quiz-reward-summary');
                 if (quizPlayed && !this.quiz.isRunning) {
-                    document.getElementById('quiz-overlay-title').textContent = '今日已完成斗六店名猜猜樂！';
-                    document.getElementById('quiz-overlay-desc').textContent = '每天限玩 1 次領取蝦米幣，明天再來挑戰新題目吧！';
+                    const qScore = Number(eco.lastQuizScore) || 0;
+                    const qCoins = Number(eco.lastQuizCoins) || 0;
+                    document.getElementById('quiz-overlay-title').textContent = '斗六店名猜猜樂・今日結算';
+                    document.getElementById('quiz-overlay-desc').textContent = '今日挑戰已完成，明天再來賺取更多酥脆蝦米幣吧！';
                     document.getElementById('quiz-overlay-btn-text').textContent = '今日次數已用完';
+                    if (quizBox) {
+                        quizBox.classList.remove('hidden');
+                        document.getElementById('quiz-reward-score-line').textContent = `今日戰績：答對 ${qScore} 題`;
+                        document.getElementById('quiz-reward-coin-line').textContent = `透過本遊戲賺取 +${qCoins} 枚蝦米幣`;
+                    }
+                } else if (quizBox) {
+                    quizBox.classList.add('hidden');
                 }
 
                 const catcherPlayed = this.hasPlayedCatcherToday();
@@ -4278,10 +4309,21 @@
                 }
                 if (catchTopBtn) catchTopBtn.disabled = catcherPlayed || this.catcher.isRunning;
                 if (catchMainBtn) catchMainBtn.disabled = catcherPlayed;
+
+                const catchBox = document.getElementById('catcher-reward-summary');
                 if (catcherPlayed && !this.catcher.isRunning) {
-                    document.getElementById('catcher-overlay-title').textContent = '今日已完成阿蝦接接樂！';
-                    document.getElementById('catcher-overlay-desc').textContent = '每天限玩 1 次領取蝦米幣，明天再來陪阿蝦米米接美食吧！';
+                    const cScore = Number(eco.lastCatcherScore) || 0;
+                    const cCoins = Number(eco.lastCatcherCoins) || 0;
+                    document.getElementById('catcher-overlay-title').textContent = '阿蝦接接樂・今日結算';
+                    document.getElementById('catcher-overlay-desc').textContent = '今日挑戰已完成，明天再來陪阿蝦米米接美食吧！';
                     document.getElementById('catcher-overlay-btn-text').textContent = '今日次數已用完';
+                    if (catchBox) {
+                        catchBox.classList.remove('hidden');
+                        document.getElementById('catcher-reward-score-line').textContent = `今日戰績：總分 ${cScore} 分`;
+                        document.getElementById('catcher-reward-coin-line').textContent = `透過本遊戲賺取 +${cCoins} 枚蝦米幣`;
+                    }
+                } else if (catchBox) {
+                    catchBox.classList.add('hidden');
                 }
             }
 
@@ -4491,13 +4533,12 @@
                 document.getElementById('quiz-overlay').classList.remove('hidden');
 
                 if (giveReward) {
+                    const earned = Math.min(120, Math.max(10, this.quiz.correctCount * 15));
                     this.app.userState.economy.lastQuizPlayDate = FormatUtils.getTodayIsoDate();
+                    this.app.userState.economy.lastQuizScore = this.quiz.correctCount;
+                    this.app.userState.economy.lastQuizCoins = earned;
                     this.app.userState.saveEconomy();
 
-                    const earned = Math.min(120, Math.max(10, this.quiz.correctCount * 15));
-                    document.getElementById('quiz-overlay-title').textContent = `時間到！共答對 ${this.quiz.correctCount} 題`;
-                    document.getElementById('quiz-overlay-desc').textContent = `本次結算獲得 +${earned} 枚酥脆蝦米幣！明天再來挑戰斗六店名猜猜樂吧～`;
-                    document.getElementById('quiz-overlay-btn-text').textContent = '今日次數已用完';
                     this.app.awardCoins(earned, `斗六店名猜猜樂結算（答對 ${this.quiz.correctCount} 題）！`);
                     this.app.notifier.fireConfetti();
                 }
@@ -4562,13 +4603,12 @@
                 document.getElementById('catcher-overlay').classList.remove('hidden');
 
                 if (giveReward) {
+                    const coins = Math.max(10, Math.min(80, Math.round(this.catcher.score / 2)));
                     this.app.userState.economy.lastCatcherPlayDate = FormatUtils.getTodayIsoDate();
+                    this.app.userState.economy.lastCatcherScore = this.catcher.score;
+                    this.app.userState.economy.lastCatcherCoins = coins;
                     this.app.userState.saveEconomy();
 
-                    const coins = Math.max(10, Math.min(80, Math.round(this.catcher.score / 2)));
-                    document.getElementById('catcher-overlay-title').textContent = `時間到！總分 ${this.catcher.score} 分`;
-                    document.getElementById('catcher-overlay-desc').textContent = `本次獲得 +${coins} 枚酥脆蝦米幣！明天再來陪阿蝦米米接美食吧～`;
-                    document.getElementById('catcher-overlay-btn-text').textContent = '今日次數已用完';
                     this.app.awardCoins(coins, `阿蝦接接樂結算（${this.catcher.score}分）！`);
                     this.app.notifier.fireConfetti();
                 }
